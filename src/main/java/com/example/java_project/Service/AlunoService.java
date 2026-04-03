@@ -17,10 +17,10 @@ public class AlunoService {
     public void CadstrarAluno(AlunoDto alunoDto)
     {
         if (repository.existsByCPF(alunoDto.cpf()))
-            throw new RuntimeException("Esse aluno já foi cadastrado!");
+            throw new RuntimeException("Aluno/a já cadastrado/a no sistema!");
 
         if (alunoDto.cpf().length() != 11)
-            throw new RuntimeException("O CPF digitado é invalido");
+            throw new RuntimeException("O CPF informado é inválido.");
 
         Aluno aluno = new Aluno();
         aluno.setNome(alunoDto.nome());
@@ -33,7 +33,7 @@ public class AlunoService {
         return repository.findAll();
     }
 
-    public void DeletarTodosAlunos()
-    {
+    public void DeletarTodosAlunos() {
+        repository.deleteAll();
     }
 }

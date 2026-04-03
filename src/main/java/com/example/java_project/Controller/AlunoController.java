@@ -21,7 +21,7 @@ public class AlunoController {
     public ResponseEntity<String> cadastrarAluno(@RequestBody @Valid AlunoDto dto)
     {
         alunoService.CadstrarAluno(dto);
-        return ResponseEntity.ok("O aluno foi cadastrado");
+        return ResponseEntity.ok("Aluno/a cadastrado/a com sucesso!");
     }
 
     @GetMapping("/receber")
@@ -37,6 +37,6 @@ public class AlunoController {
     {
         alunoService.DeletarTodosAlunos();
 
-        return ResponseEntity.ok("Todos os alunos foram deletados");
+        return ResponseEntity.ok("Todos os alunos foram excluídos do sistema!");
     }
 }
